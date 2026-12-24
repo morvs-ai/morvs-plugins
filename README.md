@@ -28,6 +28,23 @@ codex plugin add morvs@morvs
 
 **Any MCP client** — streamable HTTP at `https://api.morvs.ai/mcp`, no API key. Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.morvs-ai) as `io.github.morvs-ai/morvs`.
 
+## Try it in 30 seconds (no install)
+
+```bash
+# list the tools
+curl -s -X POST https://api.morvs.ai/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | head -c 300
+
+# ask a question through the keyless REST API
+curl -s 'https://api.morvs.ai/api/v1/resolve?q=Pfizer'
+```
+
+Prefer clicking to curling? The [live query demo](https://morvs.ai/api/mcp/) runs preset
+questions against the keyless REST API and shows the JSON plus a copyable `curl`.
+Free keyless tier stays free; paid tiers (Pro **$49/mo**, Watchlist **$199–$499/mo**) are at
+[morvs.ai/pricing/](https://morvs.ai/pricing/).
+
 ## What you get
 
 | Part | What it does |
