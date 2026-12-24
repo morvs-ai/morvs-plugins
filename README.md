@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
 
+<p align="center"><a href="https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs"><img src="https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs/badges/score.svg" alt="MORVS MCP connector rated on Glama" /></a></p>
+
 This plugin connects Claude Code and Codex to the [MORVS](https://morvs.ai/) public-records server and teaches the agent to use it carefully. Ask about a US company's filings, recalls, enforcement actions, contracts, lobbying or lawsuits, screen a counterparty against public sanctions and debarment lists, or find an open dataset — and get answers that cite the record and its primary source.
 
 ## Install
@@ -44,6 +46,10 @@ Prefer clicking to curling? The [live query demo](https://morvs.ai/api/mcp/) run
 questions against the keyless REST API and shows the JSON plus a copyable `curl`.
 Free keyless tier stays free; paid tiers (Pro **$49/mo**, Watchlist **$199–$499/mo**) are at
 [morvs.ai/pricing/](https://morvs.ai/pricing/).
+
+Browse the [Glama MCP connector listing](https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs) to see the
+server's tool inventory and quality score, or open [Glama MCP Inspector](https://glama.ai/mcp/inspector) to
+call the tools from a browser without installing anything.
 
 ## What you get
 
