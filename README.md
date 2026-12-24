@@ -4,7 +4,7 @@
 
 <p align="center">Source-linked US public records for AI agents. Keyless.</p>
 
-<p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/pricing/">Pricing</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
+<p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/pricing/">Pricing</a> · <a href="https://huggingface.co/spaces/emperor-mew/morvs-public-records">Live demo</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
 
 This plugin connects Claude Code and Codex to the [MORVS](https://morvs.ai/) public-records server and teaches the agent to use it carefully. Ask about a US company's filings, recalls, enforcement actions, contracts, lobbying or lawsuits, screen a counterparty against public sanctions and debarment lists, or find an open dataset — and get answers that cite the record and its primary source.
 
@@ -27,6 +27,8 @@ codex plugin add morvs@morvs
 **Claude Desktop and claude.ai** — Settings → Connectors → Add custom connector → `https://api.morvs.ai/mcp`
 
 **Docker / stdio-only clients** — `docker build -t morvs-mcp .` then run `docker run -i --rm morvs-mcp`; it bridges stdio to `https://api.morvs.ai/mcp`.
+
+**Try it in a browser first** — the [live demo](https://huggingface.co/spaces/emperor-mew/morvs-public-records) runs full-text search and 43-source screening against the production API with no install and no key.
 
 **Any MCP client** — streamable HTTP at `https://api.morvs.ai/mcp`, no API key. Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.morvs-ai) as `io.github.morvs-ai/morvs`.
 
