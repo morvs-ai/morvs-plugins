@@ -4,7 +4,7 @@
 
 <p align="center">Source-linked US public records for AI agents. Keyless.</p>
 
-<p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
+<p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/pricing/">Pricing</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
 
 This plugin connects Claude Code and Codex to the [MORVS](https://morvs.ai/) public-records server and teaches the agent to use it carefully. Ask about a US company's filings, recalls, enforcement actions, contracts, lobbying or lawsuits, screen a counterparty against public sanctions and debarment lists, or find an open dataset — and get answers that cite the record and its primary source.
 
@@ -42,6 +42,18 @@ codex plugin add morvs@morvs
 | Commands (Claude Code) | `/morvs:entity`, `/morvs:screen`, `/morvs:datasets` |
 
 Try: *"Summarize Pfizer's regulatory record from the last six months"*, *"Screen Acme Corp against public sanctions and debarment lists"*, *"Find an open dataset on federal prison populations."*
+
+## Plans
+
+The keyless MCP server and every public register stay free. Paid tiers pay for scale — higher limits, bulk snapshots and monitoring — and are billed through Stripe at [morvs.ai/pricing](https://morvs.ai/pricing/).
+
+| Tier | Price | What it adds |
+|---|---|---|
+| Public | $0 forever | All 50 accountability registers, keyless REST with attribution, this keyless MCP server (159 read-only tools) |
+| Pro API | $49/mo · $490/yr | API key with higher rate limits, bulk CSV / NDJSON / Parquet snapshots, batch entity screening up to 1,000 entities, coverage metadata endpoint |
+| Watchlist & Alerts | $199–$499/mo | Daily email and webhook alerts on watched companies and vendors, signed evidence bundles for compliance files |
+
+The tools in this plugin keep working without a key. A key raises limits and unlocks bulk exports; it is never required to read the public record.
 
 ## Limits worth knowing
 
