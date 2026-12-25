@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://morvs.ai/">morvs.ai</a> · <a href="https://morvs.ai/api/">API</a> · <a href="https://api.morvs.ai/openapi.json">OpenAPI</a> · <a href="https://morvs.ai/pricing/">Pricing</a> · <a href="https://huggingface.co/spaces/emperor-mew/morvs-public-records">Live demo</a> · <a href="https://morvs.ai/governance/corrections/">Corrections</a></p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-morvs-ai-morvs-plugins-b0fd1fa0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-morvs-ai-morvs-plugins-b0fd1fa0)
+
 This plugin connects Claude Code and Codex to the [MORVS](https://morvs.ai/) public-records server and teaches the agent to use it carefully. Ask about a US company's filings, recalls, enforcement actions, contracts, lobbying or lawsuits, screen a counterparty against public sanctions and debarment lists, or find an open dataset — and get answers that cite the record and its primary source.
 
 ## Install
