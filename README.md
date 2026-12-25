@@ -30,6 +30,8 @@ codex plugin add morvs@morvs
 
 **Try it in a browser first** — the [live demo](https://huggingface.co/spaces/emperor-mew/morvs-public-records) runs full-text search and 43-source screening against the production API with no install and no key.
 
+**PyPI (stdio bridge, zero dependencies)** — `pip install morvs-mcp` then run `morvs-mcp` (or `uvx morvs-mcp` / `pipx run morvs-mcp`) from any MCP client's `command` config; it bridges stdio to `https://api.morvs.ai/mcp` and exposes all 159 tools. Package page: [pypi.org/project/morvs-mcp](https://pypi.org/project/morvs-mcp/) · source in [`python/`](./python).
+
 **Any MCP client** — streamable HTTP at `https://api.morvs.ai/mcp`, no API key. Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.morvs-ai) as `io.github.morvs-ai/morvs`.
 
 ## What you get

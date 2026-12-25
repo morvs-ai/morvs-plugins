@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morvs-mcp"
+version = "0.1.0"
+description = "Keyless MCP for 229 US public-record datasets (SEC, FDA, OFAC, OSHA, EPA, court dockets) via api.morvs.ai — stdio bridge, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "AI Analytics LLC" }]
+keywords = ["mcp", "model-context-protocol", "public-records", "sec", "edgar", "ofac", "fda", "compliance", "due-diligence"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://morvs.ai/api/mcp/"
+Documentation = "https://morvs.ai/pricing/"
+Source = "https://github.com/morvs-ai/morvs-plugins"
+"Live Demo" = "https://huggingface.co/spaces/emperor-mew/morvs-public-records"
+
+[project.scripts]
+morvs-mcp = "morvs_mcp.cli:main"
+
+[tool.setuptools]
+packages = ["morvs_mcp"]
