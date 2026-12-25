@@ -3,7 +3,7 @@
   "name": "io.github.morvs-ai/morvs",
   "title": "MORVS",
   "description": "Keyless MCP for 229 US public-record datasets: SEC, FDA, OFAC, OSHA, EPA.",
-  "version": "0.1.29",
+  "version": "0.1.30",
   "websiteUrl": "https://morvs.ai/api/mcp/",
   "repository": {
     "url": "https://github.com/morvs-ai/morvs-plugins",
@@ -19,7 +19,7 @@
     {
       "registryType": "pypi",
       "identifier": "morvs-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

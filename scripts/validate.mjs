@@ -244,7 +244,36 @@ async function toolsFromServer() {
   }
 }
 
+// Official MCP Registry rejects a PyPI package whose README lacks the
+// `mcp-name: <registry-name>` ownership marker (seen 2026-12-25: HTTP 400
+// "ownership validation failed" on 0.1.29). Keep server.json, pyproject.toml
+// and the PyPI README marker in lockstep so a publish cannot regress.
+function checkRegistryPackage() {
+  const server = readJson('server.json');
+  if (!server) return;
+  const pypiPackages = (server.packages ?? []).filter((p) => p?.registryType === 'pypi');
+  if (pypiPackages.length === 0) return;
+  const pyprojectPath = join(root, 'python/pyproject.toml');
+  const readmePath = join(root, 'python/README.md');
+  const pyproject = existsSync(pyprojectPath) ? readFileSync(pyprojectPath, 'utf8') : '';
+  const pyVersion = /^\s*version\s*=\s*"([^"]+)"/m.exec(pyproject)?.[1];
+  const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : '';
+  assert(isString(pyVersion), 'python/pyproject.toml must declare a version');
+  assert(
+    readme.includes(`mcp-name: ${server.name}`),
+    `python/README.md must contain the registry ownership marker "mcp-name: ${server.name}"`,
+  );
+  for (const pkg of pypiPackages) {
+    assert(pkg.identifier === 'morvs-mcp', `server.json pypi identifier must be morvs-mcp; found ${pkg.identifier}`);
+    assert(
+      pkg.version === pyVersion,
+      `server.json pypi package version (${pkg.version}) must match python/pyproject.toml (${pyVersion})`,
+    );
+  }
+}
+
 checkBundleFiles();
+checkRegistryPackage();
 checkManifest();
 const markdown = checkMarkdown();
 let tools;

@@ -1,5 +1,8 @@
 # morvs-mcp
 
+<!-- Official MCP Registry ownership marker — do not remove -->
+mcp-name: io.github.morvs-ai/morvs
+
 Keyless MCP server for **229 US public-record datasets** — SEC EDGAR, FDA, OFAC, OSHA, EPA, federal court dockets, CFPB, NHTSA, USAspending and more. Zero dependencies, stdlib only.
 
 `morvs-mcp` is a thin stdio bridge to the remote streamable-HTTP MCP endpoint at `https://api.morvs.ai/mcp`, so any MCP stdio client works without a remote connector.
