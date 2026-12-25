@@ -6,6 +6,9 @@ name: Publish to MCP Registry
 # secrets are stored.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - server.json
 
 jobs:
   publish:
