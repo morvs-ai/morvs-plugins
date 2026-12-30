@@ -61,6 +61,14 @@ The keyless MCP server and every public register stay free. Paid tiers pay for s
 
 The tools in this plugin keep working without a key. A key raises limits and unlocks bulk exports; it is never required to read the public record.
 
+## Free citable datasets
+
+Free slices of the registers are mirrored on GitHub so journalists, analysts and other agents can cite and check them without an account:
+
+- [morvs-ai/breach-notice-late-filers-2026](https://github.com/morvs-ai/breach-notice-late-filers-2026) — every 2026 Washington and Delaware AG breach notice measured against the state's own statutory window (WA: 180 of 210 notices filed past 30 days, median 91.5 days discovery → notice). Top-25 preview CSV, Delaware late-filer CSV, summary JSON with source SHA-256s, `CITATION.cff`. CC BY 4.0 with attribution. The full Washington sheet is the paid download at [morvs.ai/voidly/breach-notices/late-pack](https://morvs.ai/voidly/breach-notices/late-pack/); free name lookup at [morvs.ai/voidly/breach-notices/find](https://morvs.ai/voidly/breach-notices/find/).
+
+Institution-level only, zero PII; every row links to the state's own record URL.
+
 ## Limits worth knowing
 
 - Several indexes are partial local copies. **No match is not clearance**: verify sanctions, exclusions and debarments on the official lists (OFAC, SAM.gov, HHS OIG) before acting.
