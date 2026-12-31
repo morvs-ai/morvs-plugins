@@ -8,7 +8,7 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-morvs-ai-morvs-plugins-b0fd1fa0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-morvs-ai-morvs-plugins-b0fd1fa0)
 
-[![morvs-ai/morvs-plugins MCP server](https://glama.ai/mcp/servers/morvs-ai/morvs-plugins/badges/score.svg)](https://glama.ai/mcp/servers/morvs-ai/morvs-plugins)
+[![MORVS MCP connector quality score on Glama](https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs)
 
 This plugin connects Claude Code and Codex to the [MORVS](https://morvs.ai/) public-records server and teaches the agent to use it carefully. Ask about a US company's filings, recalls, enforcement actions, contracts, lobbying or lawsuits, screen a counterparty against public sanctions and debarment lists, or find an open dataset — and get answers that cite the record and its primary source.
 
@@ -93,7 +93,7 @@ Built by [MORVS](https://morvs.ai/) (operated by AI Analytics LLC). Report a dat
 
 ## Try it online
 
-Browse the server's tools and check its quality score on the [Glama MCP server listing](https://glama.ai/mcp/servers/morvs-ai/morvs-plugins), or test it in the browser with the [Glama MCP Inspector](https://glama.ai/mcp/inspector) against the hosted endpoint `https://api.morvs.ai/mcp` — no install required.
+Browse the server's tools and read its Tool Definition Quality Score on the [Glama connector listing](https://glama.ai/mcp/connectors/io.github.morvs-ai/morvs), or test it in the browser with the [Glama MCP Inspector](https://glama.ai/mcp/inspector) against the hosted endpoint `https://api.morvs.ai/mcp` — no install required. (Glama indexes MORVS under its connector namespace `io.github.morvs-ai/morvs`; the `servers/` path returns 404.)
 
 ## Directory submissions
 
