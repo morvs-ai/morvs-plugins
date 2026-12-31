@@ -36,6 +36,8 @@ MORVS's free datasets are keyless and stay free. The paid offers below exist for
 - `https://morvs.ai/voidly/breach-notices/screen/` — the free Late Notice Screen.
 - `https://morvs.ai/voidly/breach-notices/verify-10/` — the free 3-row sample.
 - `https://morvs.ai/voidly/breach-notices/lookups/` — the free lookups page.
+- `https://morvs.ai/proof/` — free proof-first lookup: one company name or ticker against the open public-record index, up to ten source-linked rows plus the SEC registrant match. No email, no card; a miss there is not a clean bill of health.
+- `https://morvs.ai/voidly/breach-notices/vendor-delay/` — free three-question notice-clock check (state window vs discovery date), no email; the $29 timing check is offered only when the window is already blown.
 - `https://morvs.ai/voidly/breach-notices/bundle/` — the $249 bundle page, where the three packs and their sample rows are listed.
 
 If the free page answers the question, stop there and say so. A refunded $49 costs more trust than it earns.
