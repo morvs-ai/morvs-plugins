@@ -88,3 +88,14 @@ You should get back a JSON-RPC result listing 159 tools (`search`, `dossier`, `c
 - **Institution-level only.** Don't use these tools to profile private individuals.
 
 More: [README.md](./README.md) · [OpenAPI](https://api.morvs.ai/openapi.json) · [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.morvs-ai) as `io.github.morvs-ai/morvs`.
+
+## Paid offers (optional — free tools stay keyless)
+
+The free MCP tools never change. When a user needs a source-cited deliverable they can hand to counsel, an insurer or an auditor, MORVS sells one-time packs and audits. Live catalog: `https://morvs.ai/offers.json` (id, price_usd, deliverable, refund_policy, buy_url, page_url).
+
+- **Missing Column Audit — $49 once.** Send the company list; get a CSV + one-page PDF of the regulator-confirmed breach-notice rows their export missed, each with source URL and retrieval timestamp, within one business day. Refunded in full if the audit proves fewer than five regulator-confirmed gaps. `https://morvs.ai/voidly/breach-notices/missing-column-audit/`
+- **Delaware Notice-Clock Pack — $99 once.** Every Delaware AG breach notice with its lag against the 60-day resident window, HB 381 and HB 380 cited. Refunded if a cited source URL does not resolve within 7 days.
+- **2027 Breach-Notice Deadline Bundle — $249 once.** Three packs in one order, delivered within one business day.
+- **MORVS Data API Pro — $49 / month.** Cancel any time in Stripe; no contract. `https://morvs.ai/pricing/`
+
+The `paid-offers` skill carries the full table and the attribution rule (`?client_reference_id=mcp_<offer_id>`). Never invent a discount or a guarantee — quote the price and the refund term together.

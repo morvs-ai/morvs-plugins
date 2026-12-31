@@ -98,3 +98,7 @@ Browse the server's tools and read its Tool Definition Quality Score on the [Gla
 ## Directory submissions
 
 Contributor-ready [directory submission packs](submission/) and a live tool smoke report accompany the plugin. Build the OpenAI upload ZIP with `bash scripts/build_openai_zip.sh`.
+
+## Paid offers (optional)
+
+Free MCP tools stay keyless. For a source-cited deliverable a user can hand to counsel or an insurer, see the machine-readable catalog at https://morvs.ai/offers.json and the `paid-offers` skill. Cheapest wedge: **Missing Column Audit, $49 once** — CSV + one-page PDF of the regulator-confirmed breach-notice rows an export missed, refunded in full if fewer than five confirmed gaps. https://morvs.ai/voidly/breach-notices/missing-column-audit/

@@ -144,7 +144,7 @@ function frontmatter(markdown, label) {
 function checkMarkdown() {
   const contents = [];
   const skillsRoot = join(pluginRoot, 'skills');
-  const expectedSkills = ['public-records-research', 'compliance-screening', 'market-signals', 'dataset-finder'];
+  const expectedSkills = ['public-records-research', 'compliance-screening', 'market-signals', 'dataset-finder', 'paid-offers'];
   for (const name of expectedSkills) {
     const label = `plugins/morvs/skills/${name}/SKILL.md`;
     try {
@@ -293,5 +293,5 @@ if (errors.length) {
   for (const error of errors) console.error(`FAIL ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`PASS: plugin README, LICENSE and bundle files; 5 JSON manifests/configs, 4 skills, 3 commands, and all referenced MCP tools`);
+  console.log(`PASS: plugin README, LICENSE and bundle files; 5 JSON manifests/configs, 5 skills, 3 commands, and all referenced MCP tools`);
 }
