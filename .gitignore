@@ -5,3 +5,5 @@ dist/
 .mcpregistry_http_token
 .env
 *.asc
+*.egg-info/
+__pycache__/
