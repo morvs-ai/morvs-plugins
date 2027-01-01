@@ -60,6 +60,7 @@ The keyless MCP server and every public register stay free. Paid tiers pay for s
 | Public | $0 forever | All 50 accountability registers, keyless REST with attribution, this keyless MCP server (159 read-only tools) |
 | Pro API | $49/mo · $490/yr | API key with higher rate limits, bulk CSV / NDJSON / Parquet snapshots, batch entity screening up to 1,000 entities, coverage metadata endpoint |
 | Watchlist & Alerts | $199–$499/mo | Daily email and webhook alerts on watched companies and vendors, signed evidence bundles for compliance files |
+| Late-Filer Sheet (one-time) | $59 | All 180 Washington and 8 Delaware 2026 AG breach notices filed past the statutory window, ranked with discovery-to-notice intervals and source URLs ([sample + buy](https://morvs.ai/voidly/breach-notices/late-2026/)) |
 
 The tools in this plugin keep working without a key. A key raises limits and unlocks bulk exports; it is never required to read the public record.
 
@@ -67,7 +68,7 @@ The tools in this plugin keep working without a key. A key raises limits and unl
 
 Free slices of the registers are mirrored on GitHub so journalists, analysts and other agents can cite and check them without an account:
 
-- [morvs-ai/breach-notice-late-filers-2026](https://github.com/morvs-ai/breach-notice-late-filers-2026) — every 2026 Washington and Delaware AG breach notice measured against the state's own statutory window (WA: 180 of 210 notices filed past 30 days, median 91.5 days discovery → notice). Top-25 preview CSV, Delaware late-filer CSV, summary JSON with source SHA-256s, `CITATION.cff`. CC BY 4.0 with attribution. The full Washington sheet is the paid download at [morvs.ai/voidly/breach-notices/late-pack](https://morvs.ai/voidly/breach-notices/late-pack/); free name lookup at [morvs.ai/voidly/breach-notices/find](https://morvs.ai/voidly/breach-notices/find/).
+- [morvs-ai/breach-notice-late-filers-2026](https://github.com/morvs-ai/breach-notice-late-filers-2026) — every 2026 Washington and Delaware AG breach notice measured against the state's own statutory window (WA: 180 of 210 notices filed past 30 days, median 91.5 days discovery → notice). Top-25 preview CSV, Delaware late-filer CSV, summary JSON with source SHA-256s, `CITATION.cff`. CC BY 4.0 with attribution. The full 2026 Washington + Delaware sheet is a $59 one-time download at [morvs.ai/voidly/breach-notices/late-2026](https://morvs.ai/voidly/breach-notices/late-2026/), and the historical all-year Washington sheet is at [morvs.ai/voidly/breach-notices/late-pack](https://morvs.ai/voidly/breach-notices/late-pack/); free name lookup at [morvs.ai/voidly/breach-notices/find](https://morvs.ai/voidly/breach-notices/find/).
 
 Institution-level only, zero PII; every row links to the state's own record URL.
 
