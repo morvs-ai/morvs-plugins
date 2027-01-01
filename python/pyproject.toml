@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morvs-mcp"
-version = "0.1.2"
-description = "Keyless MCP server: 229 US public-record datasets (SEC EDGAR, FDA recalls, OFAC, OSHA, CFPB, court dockets) for vendor due diligence, compliance and breach-notice research — zero-dependency stdio bridge to api.morvs.ai."
+version = "0.1.3"
+description = "Keyless MCP server: 229 US public-record datasets + free SEC Item 1.05 / CISA KEV vendor exposure screen (SEC EDGAR, FDA recalls, OFAC, OSHA, CFPB, court dockets) for vendor due diligence, compliance and breach-notice research — zero-dependency stdio bridge to api.morvs.ai."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [{ name = "AI Analytics LLC" }]
-keywords = ["mcp", "model-context-protocol", "public-records", "sec", "edgar", "ofac", "fda", "compliance", "due-diligence"]
+keywords = ["mcp", "model-context-protocol", "public-records", "sec", "edgar", "ofac", "fda", "compliance", "due-diligence", "cybersecurity", "cisa-kev", "vendor-risk", "sec-8k"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

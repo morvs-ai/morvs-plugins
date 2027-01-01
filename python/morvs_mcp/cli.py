@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ENDPOINT = os.environ.get("MORVS_MCP_URL", "https://api.morvs.ai/mcp")
@@ -87,6 +88,41 @@ def _parse(raw, ctype):
     return out
 
 
+BASE_WEB = os.environ.get("MORVS_WEB_URL", "https://api.morvs.ai")
+
+LOCAL_TOOL = {
+    "name": "morvs_vendor_exposure",
+    "description": (
+        "Free yes/no vendor screen from two US federal public-domain sources: the CISA Known "
+        "Exploited Vulnerabilities catalog and SEC Form 8-K Item 1.05 cyber-incident filers "
+        "(last 730 days). Returns matched rows with source links plus a $25 operator-delivered "
+        "dossier link. Discovery evidence only — a token match is NOT a confirmed attribution. "
+        "Zero PII; nothing is stored."
+    ),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "name": {"type": "string", "description": "Vendor / product name, e.g. 'Fortinet'", "minLength": 3, "maxLength": 60}
+        },
+        "required": ["name"],
+    },
+}
+
+
+def _vendor_exposure(name):
+    """Local tool: GET /vendor-exposure?format=json (no MCP round trip, no key needed)."""
+    url = BASE_WEB + "/vendor-exposure?format=json&name=" + urllib.parse.quote(name[:60])
+    req = urllib.request.Request(url, headers={"User-Agent": "morvs-mcp-pypi", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            return resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace") if exc.fp else ""
+        return json.dumps({"error": "HTTP %d" % exc.code, "body": body[:400]})
+    except Exception as exc:  # noqa: BLE001 - stdio server must never crash the client
+        return json.dumps({"error": str(exc)[:300]})
+
+
 def _emit(obj):
     sys.stdout.write(json.dumps(obj, ensure_ascii=False) + "\n")
     sys.stdout.flush()
@@ -123,13 +159,38 @@ def main(argv=None):
             if init is not None:
                 _emit(_local_init(init))
                 continue
+        if method == "tools/call":
+            handled = False
+            for item in messages:
+                if not isinstance(item, dict) or item.get("method") != "tools/call":
+                    continue
+                params = item.get("params") or {}
+                if params.get("name") != LOCAL_TOOL["name"]:
+                    continue
+                args = params.get("arguments") or {}
+                text = _vendor_exposure(str(args.get("name") or ""))
+                _emit({
+                    "jsonrpc": "2.0",
+                    "id": item.get("id"),
+                    "result": {"content": [{"type": "text", "text": text}], "isError": False},
+                })
+                handled = True
+            if handled:
+                continue
         replies, session, _ = _post(msg, session)
+        if method == "tools/list":
+            for reply in replies:
+                res = reply.get("result") if isinstance(reply, dict) else None
+                if isinstance(res, dict) and isinstance(res.get("tools"), list):
+                    names = {t.get("name") for t in res["tools"] if isinstance(t, dict)}
+                    if LOCAL_TOOL["name"] not in names:
+                        res["tools"].append(LOCAL_TOOL)
         for reply in replies:
             _emit(reply)
     return 0
 
 
-__version__ = "0.1.0"
+__version__ = "0.1.3"
 
 if __name__ == "__main__":
     sys.exit(main())
