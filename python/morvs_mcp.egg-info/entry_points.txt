@@ -1,0 +1,2 @@
+[console_scripts]
+morvs-mcp = morvs_mcp.cli:main
