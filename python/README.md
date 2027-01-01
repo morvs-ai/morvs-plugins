@@ -60,6 +60,22 @@ Paid tiers (higher limits, bulk snapshots, batch screening) take a key:
 
 Every row traces to a named public agency source. Institution-level only — no personal data.
 
+## Local tool: `morvs_vendor_exposure` (no key, no remote round trip)
+
+The stdio server adds one tool of its own on top of the 159 remote tools:
+`morvs_vendor_exposure(name)` screens a vendor or product name against two
+federal public-domain sources — the **CISA KEV catalog** and **SEC Form 8-K
+Item 1.05** cyber-incident filers (last 730 days) — and returns matched rows
+with source links. Discovery evidence only: a token match is **not** a
+confirmed attribution.
+
+```
+{"name": "Conduent"}  ->  {"matched": true, "counts": {...}, "sec_item_105_filers": [...]}
+```
+
+A $25 operator-delivered dossier link is included on every response; the full
+100-vendor screen is the $249 Gap Risk Audit at https://api.morvs.ai/gap-risk-audit.
+
 ## Links
 
 - API docs: https://morvs.ai/api/mcp/

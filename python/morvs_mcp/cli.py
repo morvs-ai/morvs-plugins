@@ -111,6 +111,15 @@ LOCAL_TOOL = {
 
 def _vendor_exposure(name):
     """Local tool: GET /vendor-exposure?format=json (no MCP round trip, no key needed)."""
+    name = " ".join(str(name or "").split())
+    if len(name) < 3:
+        # Never fetch the HTML screen page on a bad/missing argument: return machine-readable JSON.
+        return json.dumps({
+            "error": "invalid_argument",
+            "detail": "Argument 'name' must be a vendor or product name of at least 3 characters.",
+            "example": {"name": "Fortinet"},
+            "schema": LOCAL_TOOL["inputSchema"],
+        }, ensure_ascii=False)
     url = BASE_WEB + "/vendor-exposure?format=json&name=" + urllib.parse.quote(name[:60])
     req = urllib.request.Request(url, headers={"User-Agent": "morvs-mcp-pypi", "Accept": "application/json"})
     try:
@@ -168,7 +177,10 @@ def main(argv=None):
                 if params.get("name") != LOCAL_TOOL["name"]:
                     continue
                 args = params.get("arguments") or {}
-                text = _vendor_exposure(str(args.get("name") or ""))
+                raw_name = args.get("name")
+                if not raw_name and isinstance(args.get("names"), list) and args["names"]:
+                    raw_name = args["names"][0]
+                text = _vendor_exposure(str(raw_name or ""))
                 _emit({
                     "jsonrpc": "2.0",
                     "id": item.get("id"),
@@ -190,7 +202,7 @@ def main(argv=None):
     return 0
 
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 if __name__ == "__main__":
     sys.exit(main())

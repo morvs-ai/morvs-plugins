@@ -103,3 +103,5 @@ Contributor-ready [directory submission packs](submission/) and a live tool smok
 ## Paid offers (optional)
 
 Free MCP tools stay keyless. For a source-cited deliverable a user can hand to counsel or an insurer, see the machine-readable catalog at https://morvs.ai/offers.json and the `paid-offers` skill. Cheapest wedge: **Missing Column Audit, $49 once** — CSV + one-page PDF of the regulator-confirmed breach-notice rows an export missed, refunded in full if fewer than five confirmed gaps. https://morvs.ai/voidly/breach-notices/missing-column-audit/
+
+**Vendor roster wedge: Gap Risk Audit, $249 once** — up to 100 vendor/supplier/insured names screened against CISA KEV + SEC Form 8-K Item 1.05 + 18 federal enforcement registers (124,447 records), ranked gap table plus a SHA-256 manifest, one business day, full refund if late. Free path: a 25-name screen at https://api.morvs.ai/vendor-exposure/audit and the top-5 sample at https://api.morvs.ai/gap-risk-audit
