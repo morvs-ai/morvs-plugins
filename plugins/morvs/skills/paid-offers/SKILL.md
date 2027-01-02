@@ -50,6 +50,7 @@ Catalog parity verified 2027-01-02 against `https://morvs.ai/offers.json` (26 pa
 | Offer | Price | What it is | Refund term | Buy link |
 |---|---|---|---|---|
 | **Gap Risk Audit** | **$249** | Vendor-risk screening of up to 100 vendor names for federal enforcement blind spots | Not delivered in one business day → full refund | `https://buy.stripe.com/3cI14mfoZaEs3FM4npgfu15` |
+| **Gap Risk Portfolio Screen** | **$999** | Volume tier: up to 1,000 vendor/supplier names screened at $1.00/name against CISA KEV + SEC Form 8-K Item 1.05 + 18 federal enforcement registers, ranked gap table with SHA-256 manifest, two-business-day delivery | Not delivered in two business days → full refund | `https://buy.stripe.com/28E6oG4Kl7sg2BI3jlgfu1o` |
 | **Disclosure Lag Liability Memo** | **$499** | One-page cited exposure memo for a board or renewal conversation within 24 hours | If no gap can be documented in public records, the buyer pays $0 | `https://buy.stripe.com/9B68wO4Kl7sg7W2079gfu14` |
 | **48-Hour Regulatory Timing Audit** | **$499** | Named-entity timing audit delivered within 48 hours, with citations | One-time charge; no subscription | `https://buy.stripe.com/8x2aEW3Gh5k8a4a4npgfu0j` |
 | **Sector Benchmark Scorecard** | **$349** | One-time breach-notice delay benchmark scorecard for a sector, with sourced figures | One-time charge; no subscription | `https://buy.stripe.com/cNi00i2Cd7sga4a2fhgfu0i` |
