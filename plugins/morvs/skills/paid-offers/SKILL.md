@@ -36,6 +36,7 @@ MORVS's free datasets are keyless and stay free. The paid offers below exist for
 - `https://morvs.ai/voidly/breach-notices/screen/` — the free Late Notice Screen.
 - `https://morvs.ai/voidly/breach-notices/verify-10/` — the free 3-row sample.
 - `https://morvs.ai/voidly/breach-notices/lookups/` — the free lookups page.
+- `https://api.morvs.ai/lag-gap?org=<institution>` — free personalized lag card for one organization: discovery date, notice date, lag days vs the state window, days past window, residents affected, and a link to the AG record. Append `&format=json` for machine-readable output. The page itself carries the $199/mo Lag Gap Watchlist CTA tagged `client_reference_id=laggap-org-<slug>`; do not quote the watchlist unless the org's row shows it is already past the window.
 - `https://morvs.ai/proof/` — free proof-first lookup: one company name or ticker against the open public-record index, up to ten source-linked rows plus the SEC registrant match. No email, no card; a miss there is not a clean bill of health.
 - `https://morvs.ai/voidly/breach-notices/vendor-delay/` — free three-question notice-clock check (state window vs discovery date), no email; the $29 timing check is offered only when the window is already blown.
 - `https://morvs.ai/voidly/breach-notices/bundle/` — the $249 bundle page, where the three packs and their sample rows are listed.

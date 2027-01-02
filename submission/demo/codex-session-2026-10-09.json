@@ -49,7 +49,7 @@
     },
     {
       "kind": "message",
-      "text": "| Record | What it shows | Date |\n|---|---|---|\n| [SEC identity](https://api.morvs.ai/api/v1/resolve?q=Pfizer) | **PFIZER INC**, ticker PFE, CIK 0000078003. | Checked Oct 9, 2026 |\n| [FDA firm dossier](https://api.morvs.ai/api/v1/fda/firm?name=PFIZER%20INC) | No recalls, 510(k) clearances, or adverse events matched in its 365-day window; drug labels are present. | Latest listed label: Jun 26, 2026 |\n| [Local OFAC SDN index](https://api.morvs.ai/api/v1/sanctions/check?name=PFIZER%20INC) | No name or alias match. | Checked Oct 9, 2026 |\n| [Local SAM/HHS OIG indexes](https://api.morvs.ai/api/v1/debarments/check?name=PFIZER%20INC) | No debarment or exclusion match. | Checked Oct 9, 2026 |\n\nThe indexes do not state an upstream update date. **A no-match in a partial index is not clearance.**"
+      "text": "| Record | What it shows | Date |\n|---|---|---|\n| [SEC identity](https://api.morvs.ai/api/v1/resolve?q=Pfizer) | **PFIZER INC**, ticker PFE, CIK 0000078003. | Checked Oct 9, 2026 |\n| [FDA firm dossier](https://api.morvs.ai/api/v1/fda/firms/PFIZER%20INC) | No recalls, 510(k) clearances, or adverse events matched in its 365-day window; drug labels are present. | Latest listed label: Jun 26, 2026 |\n| [Local OFAC SDN index](https://api.morvs.ai/api/v1/sanctions/check?name=PFIZER%20INC) | No name or alias match. | Checked Oct 9, 2026 |\n| [Local SAM/HHS OIG indexes](https://api.morvs.ai/api/v1/debarments/check?name=PFIZER%20INC) | No debarment or exclusion match. | Checked Oct 9, 2026 |\n\nThe indexes do not state an upstream update date. **A no-match in a partial index is not clearance.**"
     }
   ]
 }
