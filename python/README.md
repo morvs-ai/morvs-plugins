@@ -76,6 +76,27 @@ confirmed attribution.
 A $25 operator-delivered dossier link is included on every response; the full
 100-vendor screen is the $249 Gap Risk Audit at https://api.morvs.ai/gap-risk-audit.
 
+## Local tool: `morvs_breach_screen` (no key, no remote round trip)
+
+`morvs_breach_screen(org)` screens an organization name against the **Washington
+Attorney General data-breach notification register** (institution-level, zero PII)
+and returns a JSON verdict:
+
+- `MATCH` — notice date, discovery date, **days of lag**, statutory window,
+  residents affected, source record id and source URL.
+- `NO_MATCH_IN_SCOPE` — nothing in this register for that name (not a clearance letter).
+- Always: a `sha256` `screen_hash` over snapshot + query + register + rows + verdict,
+  and the printed scope of what was **not** screened (other states, federal
+  sanctions/debarment, CISA KEV, court dockets).
+
+On a clean-in-scope result the response carries a **$299 sealed zero-match
+attestation** checkout link (timestamped, hash-sealed so counsel or a carrier can
+verify the screen was run and unchanged) and a **$1/mo** daily re-screen watch link.
+
+```
+{"org": "Vagaro"}  ->  {"verdict": "MATCH", "matches": [{... 59 days lag, 71,910 residents ...}]}
+```
+
 ## Links
 
 - API docs: https://morvs.ai/api/mcp/

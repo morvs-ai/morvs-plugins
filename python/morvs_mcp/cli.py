@@ -109,6 +109,49 @@ LOCAL_TOOL = {
 }
 
 
+LOCAL_SCREEN_TOOL = {
+    "name": "morvs_breach_screen",
+    "description": (
+        "Free organization screen against the Washington Attorney General data-breach notification "
+        "register (institution-level, zero PII). Returns verdict MATCH (with notice date, discovery "
+        "date, days of lag, statutory window, residents affected, source record id) or "
+        "NO_MATCH_IN_SCOPE, plus a sha256 screen hash and — on a clean-in-scope result — a $299 "
+        "sealed zero-match attestation checkout link and a $1/mo daily re-screen watch link. "
+        "Honest scope: ONE register (WA AG). Not other states, not federal sanctions/debarment, "
+        "not CISA KEV, not court dockets. A no-match is not a clearance letter."
+    ),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "org": {"type": "string", "description": "Organization name, e.g. 'Vagaro'", "minLength": 2, "maxLength": 80},
+            "name": {"type": "string", "description": "Alias for org"},
+        },
+    },
+}
+
+
+def _breach_screen(org):
+    """Local tool: GET /screen?format=json (no MCP round trip, no key needed)."""
+    org = " ".join(str(org or "").split())
+    if len(org) < 2:
+        return json.dumps({
+            "error": "invalid_argument",
+            "detail": "Argument 'org' must be an organization name of at least 2 characters.",
+            "example": {"org": "Vagaro"},
+            "schema": LOCAL_SCREEN_TOOL["inputSchema"],
+        }, ensure_ascii=False)
+    url = BASE_WEB + "/screen?format=json&org=" + urllib.parse.quote(org[:80])
+    req = urllib.request.Request(url, headers={"User-Agent": "morvs-mcp-pypi", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            return resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace") if exc.fp else ""
+        return json.dumps({"error": "HTTP %d" % exc.code, "body": body[:400]})
+    except Exception as exc:  # noqa: BLE001 - stdio server must never crash the client
+        return json.dumps({"error": str(exc)[:300]})
+
+
 def _vendor_exposure(name):
     """Local tool: GET /vendor-exposure?format=json (no MCP round trip, no key needed)."""
     name = " ".join(str(name or "").split())
@@ -174,13 +217,20 @@ def main(argv=None):
                 if not isinstance(item, dict) or item.get("method") != "tools/call":
                     continue
                 params = item.get("params") or {}
-                if params.get("name") != LOCAL_TOOL["name"]:
-                    continue
+                tool_name = params.get("name")
                 args = params.get("arguments") or {}
-                raw_name = args.get("name")
-                if not raw_name and isinstance(args.get("names"), list) and args["names"]:
-                    raw_name = args["names"][0]
-                text = _vendor_exposure(str(raw_name or ""))
+                if tool_name == LOCAL_SCREEN_TOOL["name"]:
+                    raw_org = args.get("org") or args.get("name")
+                    if not raw_org and isinstance(args.get("names"), list) and args["names"]:
+                        raw_org = args["names"][0]
+                    text = _breach_screen(str(raw_org or ""))
+                elif tool_name == LOCAL_TOOL["name"]:
+                    raw_name = args.get("name")
+                    if not raw_name and isinstance(args.get("names"), list) and args["names"]:
+                        raw_name = args["names"][0]
+                    text = _vendor_exposure(str(raw_name or ""))
+                else:
+                    continue
                 _emit({
                     "jsonrpc": "2.0",
                     "id": item.get("id"),
@@ -197,12 +247,14 @@ def main(argv=None):
                     names = {t.get("name") for t in res["tools"] if isinstance(t, dict)}
                     if LOCAL_TOOL["name"] not in names:
                         res["tools"].append(LOCAL_TOOL)
+                    if LOCAL_SCREEN_TOOL["name"] not in names:
+                        res["tools"].append(LOCAL_SCREEN_TOOL)
         for reply in replies:
             _emit(reply)
     return 0
 
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 
 if __name__ == "__main__":
     sys.exit(main())
