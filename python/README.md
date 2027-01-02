@@ -97,6 +97,23 @@ verify the screen was run and unchanged) and a **$1/mo** daily re-screen watch l
 {"org": "Vagaro"}  ->  {"verdict": "MATCH", "matches": [{... 59 days lag, 71,910 residents ...}]}
 ```
 
+## Paid self-serve rails (every one has a free JSON preview first)
+
+All previews are keyless and institution-level. Each paid rail is a one-time
+charge, guest checkout, no account; the live counts and checkout URL are
+printed in the preview JSON itself so nothing drifts:
+
+| Preview (free) | What it shows | Paid rail |
+|---|---|---|
+| `https://api.morvs.ai/intake-pack?format=json` | Top past-window Washington AG breach notices, ranked by days past window × residents affected, source-linked | **$99** Statutory-Lapse Intake Pack — top-40 CSV `https://buy.stripe.com/aFa4gy0u54g4ccif23gfu1q` |
+| `https://api.morvs.ai/intake-pack?tier=sprint&format=json` | The same ranking over the full past-window table (`totals.past_window`), plus undated notices listed separately at `?format=undated` | **$499** First-to-File Sprint — full table + 14-day lapse watch `https://buy.stripe.com/cNi9ASfoZeUIb8e4npgfu1r` |
+| `https://api.morvs.ai/breach-trigger?format=json` | The newest Washington AG breach notices with discovery→notice days, statutory window, past-window flag | **$99** Breach Trigger Pack — 40 newest, SHA-256 sealed CSV `https://buy.stripe.com/5kQ28qccN3c0dgm4npgfu1n` |
+| `https://api.morvs.ai/two-state-breach-clock?format=json` | One organization's stated discovery date compared across its Washington and Delaware AG notices | **$199** Two-State Breach Clock Dossier — full ranked table built to order `https://buy.stripe.com/cNi9ASccN9Ao3FMaLNgfu1g` |
+| `https://api.morvs.ai/broker-audit?names=<org1>,<org2>,<org3>&format=json` | Three-row preview of a book's dropped-column breach lag | **$99** up to 40 names `https://buy.stripe.com/8x2eVc90B4g4906aLNgfu1l` |
+| `https://api.morvs.ai/gap-risk-audit` | Vendor-risk screen scope | **$249** Gap Risk Audit — up to 100 vendor names `https://buy.stripe.com/3cI14mfoZaEs3FM4npgfu15` |
+
+Unpaid proof-first lookup (no email, no card): https://morvs.ai/proof/
+
 ## Links
 
 - API docs: https://morvs.ai/api/mcp/

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morvs-mcp"
-version = "0.1.5"
+version = "0.1.6"
 description = "Keyless MCP server: 229 US public-record datasets + free SEC Item 1.05 / CISA KEV vendor exposure screen (SEC EDGAR, FDA recalls, OFAC, OSHA, CFPB, court dockets) for vendor due diligence, compliance and breach-notice research — zero-dependency stdio bridge to api.morvs.ai."
 readme = "README.md"
 requires-python = ">=3.8"
